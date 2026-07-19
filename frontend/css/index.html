@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islam — La Voie Droite | The Straight Path</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri (Arabic-inspired), Cormorant Garamond (elegance), Lato (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS – Animate On Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES – Design Tokens
+    ============================================================ */
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-mid:  #047857;
+      --emerald-light:#059669;
+      --gold:          #d97706;
+      --gold-light:   #f59e0b;
+      --charcoal:      #1c1917;
+      --pearl:         #fafaf9;
+      --pearl-dark:   #f5f5f4;
+      --text-body:    #292524;
+      --text-muted:   #78716c;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-arabic:  'Amiri', 'Scheherazade New', serif;
+      --font-body:    'Lato', sans-serif;
+    }
+
+    /* ============================================================
+       GLOBAL RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--pearl);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); }
+
+    /* ============================================================
+       LANDING PAGE
+    ============================================================ */
+    #landing {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #landing.exit {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    #landing.hidden { display: none; }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1564769610726-59cead6a6f8f?w=1800&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.55) saturate(0.7);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(6,78,59,0.72) 0%,
+        rgba(0,0,0,0.55) 50%,
+        rgba(6,78,59,0.50) 100%
+      );
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40Z' fill='none' stroke='%23d97706' stroke-width='0.5'/%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      animation: patternDrift 30s linear infinite;
+    }
+    @keyframes patternDrift {
+      0%   { background-position: 0 0; }
+      100% { background-position: 80px 80px; }
+    }
+
+    .hero-ornament {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.4rem, 4vw, 2.8rem);
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      animation: fadeSlideDown 1.4s ease both;
+      text-shadow: 0 2px 20px rgba(217,119,6,0.5);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 6rem);
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      text-align: center;
+      animation: fadeSlideDown 1.6s 0.2s ease both;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: 1rem;
+      animation: fadeSlideDown 1.8s 0.4s ease both;
+    }
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.8rem auto;
+      animation: expandWidth 2s 0.8s ease both;
+    }
+    @keyframes expandWidth { from { width: 0; opacity:0; } to { width: 80px; opacity:1; } }
+
+    .cta-btn {
+      position: relative;
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: linear-gradient(135deg, var(--emerald-mid), var(--emerald-deep));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(217,119,6,0.4);
+      border-radius: 2px;
+      cursor: pointer;
+      animation: fadeSlideDown 2s 0.9s ease both;
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transition: left 0.5s ease;
+    }
+    .cta-btn:hover::after { left: 100%; }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(4,120,87,0.5); }
+
+    .lang-switcher {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+    .lang-btn {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.85);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+      border-radius: 2px;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       MAIN PLATFORM
+    ============================================================ */
+    #main-platform {
+      display: none;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #main-platform.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(6,78,59,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(217,119,6,0.2);
+      transition: all 0.3s ease;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .logo-icon {
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .logo-text span { color: var(--gold-light); }
+
+    .tab-nav {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+    }
+    .tab-btn {
+      padding: 0.5rem 1.1rem;
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      white-space: nowrap;
+    }
+    .tab-btn:hover   { color: var(--gold-light); }
+    .tab-btn.active  { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: rgba(255,255,255,0.85);
+      transition: all 0.3s ease;
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .tab-nav {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0; right: 0;
+        background: rgba(6,78,59,0.98);
+        flex-direction: column;
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 0.25rem;
+        border-bottom: 1px solid rgba(217,119,6,0.2);
+      }
+      .tab-nav.open { display: flex; }
+      .tab-btn { text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.7rem 0.5rem; }
+      .tab-btn.active { border-bottom-color: rgba(255,255,255,0.06); color: var(--gold-light); }
+    }
+
+    .header-lang {
+      display: flex;
+      gap: 0.3rem;
+      margin-left: 1rem;
+    }
+    .header-lang-btn {
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    .header-lang-btn.active, .header-lang-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* ============================================================
+       TAB PANELS
+    ============================================================ */
+    .tab-panel {
+      display: none;
+      padding-top: 64px;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .tab-panel.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-pad   { padding: 5rem 0; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300;
+      color: var(--emerald-deep);
+      line-height: 1.15;
+    }
+    .section-title strong { font-weight: 700; }
+    .gold-bar {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 1.2rem 0 2rem;
+    }
+    .body-text {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+    .text-muted-style { color: var(--text-muted); font-size: 0.95rem; }
+
+    .tab-hero {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45) saturate(0.6);
+      transition: transform 8s ease;
+    }
+    .tab-hero:hover .tab-hero-bg { transform: scale(1.04); }
+    .tab-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6,78,59,0.4) 0%, rgba(0,0,0,0.6) 100%);
+    }
+    .tab-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 0 1.5rem;
+    }
+    .tab-hero-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 20px rgba(0,0,0,0.5);
+    }
+    .tab-hero-content p {
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; } }
+
+    .why-card {
+      background: #fff;
+      border: 1px solid rgba(6,78,59,0.08);
+      border-left: 4px solid var(--emerald-light);
+      padding: 1.8rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(4,120,87,0.12); }
+    .why-card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .why-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--emerald-deep);
+      margin-bottom: 0.6rem;
+    }
+
+    .audio-player {
+      background: linear-gradient(135deg, var(--emerald-deep), #065f46);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      box-shadow: 0 4px 20px rgba(4,120,87,0.25);
+    }
+    .audio-play-btn {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+      border: none;
+    }
+    .audio-play-btn:hover { background: var(--gold-light); transform: scale(1.08); }
+    .audio-play-btn svg { width: 18px; height: 18px; fill: #fff; }
+    .audio-info { flex: 1; min-width: 0; }
+    .audio-info p { color: rgba(255,255,255,0.7); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .audio-info strong { color: #fff; font-family: var(--font-display); font-size: 1rem; display: block; margin-bottom: 0.3rem; }
+    .audio-progress {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+    }
+    .audio-time {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (max-width: 640px) {
+      .audio-player { flex-direction: column; align-items: flex-start; }
+      .audio-progress { width: 100%; }
+    }
+
+    .timeline-section { background: var(--charcoal); padding: 5rem 0; position: relative; overflow: hidden; }
+    .timeline-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(217,119,6,0.15)'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+    .timeline-title { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); color: #fff; font-weight: 300; }
+    .timeline-title strong { color: var(--gold-light); }
+
+    .timeline-container { position: relative; margin-top: 3rem; }
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--emerald-light), var(--gold));
+    }
+    @media (max-width: 768px) { .timeline-line { left: 28px; } }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: calc(50% + 40px);
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: calc(50% + 40px);
+    }
+    @media (max-width: 768px) {
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-right: 0;
+        padding-left: 68px;
+      }
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translate(-50%, -50%);
+      width: 18px; height: 18px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--charcoal);
+      box-shadow: 0 0 0 3px var(--gold), 0 0 16px var(--gold);
+      z-index: 1;
+    }
+    @media (max-width: 768px) { .timeline-dot { left: 28px; } }
+
+    .timeline-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 1.5rem;
+      max-width: 420px;
+      backdrop-filter: blur(6px);
+      transition: all 0.35s ease;
+    }
+    .timeline-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+    .timeline-era {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .timeline-card h3 { font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem; }
+    .timeline-card p { font-size: 0.92rem; color: rgba(255,255,255,0.68); line-height: 1.7; }
+    
+    .tl-judaism  { border-left: 3px solid #60a5fa; }
+    .tl-judaism .timeline-era  { color: #60a5fa; }
+    .tl-judaism .timeline-dot  { background: #60a5fa; box-shadow: 0 0 0 3px #60a5fa, 0 0 16px #60a5fa; }
+    .tl-christianity { border-left: 3px solid #c084fc; }
+    .tl-christianity .timeline-era { color: #c084fc; }
+    .tl-christianity .timeline-dot { background: #c084fc; box-shadow: 0 0 0 3px #c084fc, 0 0 16px #c084fc; }
+    .tl-islam    { border-left: 3px solid var(--gold); }
+    .tl-islam .timeline-era    { color: var(--gold-light); }
+    .tl-islam .timeline-dot    { background: var(--gold); box-shadow: 0 0 0 3px var(--gold), 0 0 20px var(--gold); }
+
+    .accord-section { background: var(--pearl-dark); padding: 5rem 0; }
+    .accord-item {
+      border: 1px solid rgba(6,78,59,0.12);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accord-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.25s;
+      user-select: none;
+    }
+    .accord-header:hover { background: rgba(4,120,87,0.04); }
+    .accord-header h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--emerald-deep); }
+    .accord-icon {
+      width: 28px; height: 28px;
+      background: var(--emerald-deep);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.35s ease, background 0.25s;
+    }
+    .accord-icon svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2; transition: transform 0.35s; }
+    .accord-item.open .accord-icon { background: var(--gold); }
+    .accord-item.open .accord-icon svg { transform: rotate(180deg); }
+    
+    .accord-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    .accord-body-inner {
+      padding: 0 1.5rem 1.5rem;
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+    .accord-body-inner .video-container {
+      margin-top: 1.2rem;
+      background: #000;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .video-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      gap: 0.8rem;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      min-height: 180px;
+    }
+    .video-placeholder svg { width: 48px; height: 48px; fill: rgba(217,119,6,0.7); }
+    .video-placeholder span { font-size: 0.85rem; letter-spacing: 0.1em; }
+
+    .quran-section { padding: 5rem 0; background: #fff; }
+    .quran-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .verse-card {
+      background: linear-gradient(145deg, #fff, var(--pearl-dark));
+      border: 1px solid rgba(6,78,59,0.1);
+      border-radius: 8px;
+      padding: 1.8rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .verse-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--emerald-light), var(--gold));
+    }
+    .verse-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(4,120,87,0.15); }
+    .verse-surah {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--emerald-mid);
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .verse-audio-btn {
+      width: 30px; height: 30px;
+      background: var(--emerald-deep);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .verse-audio-btn:hover { background: var(--gold); transform: scale(1.1); }
+    .verse-audio-btn svg { width: 12px; height: 12px; fill: #fff; }
+    .verse-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.55rem;
+      color: var(--emerald-deep);
+      text-align: right;
+      line-height: 2;
+      margin-bottom: 1rem;
+      direction: rtl;
+    }
+    .verse-translation {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-body);
+      font-style: italic;
+      line-height: 1.7;
+      border-top: 1px solid rgba(6,78,59,0.08);
+      padding-top: 0.9rem;
+    }
+
+    .hadith-section { padding: 5rem 0; background: var(--pearl-dark); overflow: hidden; }
+    .hadith-slider { position: relative; margin-top: 2.5rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+    .hadith-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hadith-card {
+      width: 100%;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .hadith-card-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .hadith-card-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(6,78,59,0.7) 0%, transparent 80%);
+    }
+    .hadith-body { padding: 2rem; }
+    .hadith-category {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hadith-audio-btn {
+      width: 28px; height: 28px;
+      background: var(--emerald-deep);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .hadith-audio-btn:hover { background: var(--gold); }
+    .hadith-audio-btn svg { width: 11px; height: 11px; fill: #fff; }
+    .hadith-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .hadith-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+    .hadith-source strong { color: var(--emerald-mid); }
+    
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .slider-btn {
+      width: 44px; height: 44px;
+      background: var(--emerald-deep);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s;
+    }
+    .slider-btn:hover { background: var(--gold); }
+    .slider-dots { display: flex; gap: 0.5rem; }
+    .slider-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(6,78,59,0.2);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .slider-dot.active { background: var(--emerald-mid); transform: scale(1.3); }
+
+    .pillars-section { padding: 5rem 0; background: #fff; }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .pillar-card {
+      background: linear-gradient(160deg, var(--pearl), #fff);
+      border: 1px solid rgba(6,78,59,0.1);
+      border-radius: 10px;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--emerald-light), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .pillar-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(4,120,87,0.15); }
+    .pillar-card:hover::after { transform: scaleX(1); }
+    .pillar-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      transition: transform 0.4s ease;
+    }
+    .pillar-card:hover .pillar-icon { transform: scale(1.15) rotate(5deg); }
+    .pillar-card h3 { font-family: var(--font-display); font-size: 1.25rem; color: var(--emerald-deep); margin-bottom: 0.4rem; }
+    .pillar-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; }
+
+    .sadaka-section { background: linear-gradient(135deg, var(--emerald-deep), #064e3b); padding: 5rem 0; }
+    .sadaka-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .sadaka-title { font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem); color: #fff; font-weight: 300; margin-bottom: 0.5rem; }
+    .sadaka-title strong { color: var(--gold-light); }
+    .sadaka-subtitle { color: rgba(255,255,255,0.68); margin-bottom: 2.5rem; font-size: 1rem; line-height: 1.7; max-width: 600px; }
+    .sadaka-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .sadaka-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 1.8rem;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+    }
+    .sadaka-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+    .sadaka-card-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+    .sadaka-card h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--gold-light); margin-bottom: 0.5rem; }
+    .sadaka-card p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.65; }
+    .sadaka-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2.2rem;
+      background: var(--gold);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .sadaka-cta-btn:hover {
+      background: transparent;
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    .sadaka-verse {
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      margin-top: 2.5rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .sadaka-verse p { font-family: var(--font-display); font-style: italic; color: rgba(255,255,255,0.85); font-size: 1.05rem; line-height: 1.7; }
+    .sadaka-verse span { color: rgba(255,255,255,0.5); font-size: 0.8rem; display: block; margin-top: 0.4rem; }
+
+    .site-footer {
+      background: var(--charcoal);
+      padding: 3rem 0;
+      text-align: center;
+    }
+    .footer-ornament { font-family: var(--font-arabic); font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+    .footer-text { color: rgba(255,255,255,0.45); font-size: 0.85rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       INTRO LANDING SCREEN
+  ============================================================ -->
+  <div id="landing">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="lang-switcher">
+      <button class="lang-btn active">FR</button>
+      <button class="lang-btn">EN</button>
+    </div>
+
+    <div class="relative z-10 text-center px-6">
+      <div class="hero-ornament">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1 class="hero-title">La Voie Droite</h1>
+      <div class="hero-subtitle">The Straight Path</div>
+      <div class="hero-divider"></div>
+      <button class="cta-btn" id="enter-platform-btn">DÉCOUVRIR L'ISLAM</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APP PLATFORM
+  ============================================================ -->
+  <div id="main-platform">
+    
+    <!-- HEADER & NAVIGATION -->
+    <header id="site-header">
+      <div class="header-inner">
+        <div class="site-logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">LaVoie<span>Droite</span></span>
+        </div>
+
+        <div class="hamburger" id="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <nav class="tab-nav" id="main-nav">
+          <button class="tab-btn active" data-tab="presentation">Présentation</button>
+          <button class="tab-btn" data-tab="coran">Le Saint Coran</button>
+          <button class="tab-btn" data-tab="hadiths">Les Hadiths</button>
+          <button class="tab-btn" data-tab="piliers">Piliers & Sadaka</button>
+        </nav>
+
+        <div class="header-lang">
+          <button class="header-lang-btn active">FR</button>
+          <button class="header-lang-btn">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1 : PRESENTATION PANEL -->
+    <main id="presentation" class="tab-panel active">
+      <div class="tab-hero">
+        <div class="tab-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80');"></div>
+        <div class="tab-hero-overlay"></div>
+        <div class="tab-hero-content">
+          <h2>Introduction à l'Islam</h2>
+          <p>Paix, Soumission et Clarté Spirituelle</p>
+        </div>
+      </div>
+
+      <section class="section-pad bg-white">
+        <div class="section-wrap">
+          <span class="section-label">Fondements</span>
+          <h2 class="section-title">Qu'est-ce que <strong>l'Islam</strong> ?</h2>
+          <div class="gold-bar"></div>
+          <p class="body-text mb-6">
+            Le mot « Islam » dérive d'une racine arabe signifiant à la fois <strong>paix</strong> et <strong>soumission volontaire</strong> à la volonté de Dieu (Allah). C'est un message universel de monothéisme pur, invitant chaque être humain à reconnaître son Créateur et à vivre en harmonie avec Ses enseignements. En tant que mode de vie global, l'Islam guide les aspects spirituels, moraux et sociaux de l'existence.
+          </p>
+
+          <div class="why-grid">
+            <div class="why-card">
+              <span class="why-card-icon">📖</span>
+              <h3>Unicité Absolue (Tawhid)</h3>
+              <p class="text-muted-style">L'Islam repose sur la croyance en un Dieu unique, sans associés, parents ni intermédiaires. C'est l'essence même de la foi.</p>
+            </div>
+            <div class="why-card">
+              <span class="why-card-icon">🤝</span>
+              <h3>Fraternité Universelle</h3>
+              <p class="text-muted-style">Aucune distinction de race, de couleur ou d'origine n'a de valeur auprès de Dieu. Seule la piété sincère distingue les êtres.</p>
+            </div>
+          </div>
+
+          <!-- Lecteur Audio exemple -->
+          <div class="audio-player">
+            <button class="audio-play-btn" data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="audio-info">
+              <strong>Le Concept de Dieu en Islam</strong>
+              <p>Audio explicatif — 03:12</p>
+            </div>
+            <div class="audio-progress">
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+              <div class="audio-time"><span>0:00</span><span>3:12</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORICAL TIMELINE SECTION -->
+      <section class="timeline-section">
+        <div class="section-wrap text-center mb-12">
+          <span class="section-label">Continuité Historique</span>
+          <h2 class="timeline-title">La Lignée des <strong>Messages Révélés</strong></h2>
+          <div class="gold-bar mx-auto"></div>
+        </div>
+
+        <div class="section-wrap timeline-container">
+          <div class="timeline-line"></div>
+
+          <!-- Item 1: Judaism -->
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card tl-judaism">
+              <span class="timeline-era">~1300 av. J.-C.</span>
+              <h3>Le Judaïsme et Moïse</h3>
+              <p>Révélation de la Torah à Moïse (Moussa), instaurant la loi monothéiste pour les Enfants d'Israël. L'Islam reconnaît Moïse comme un immense prophète doté d'une ferme résolution.</p>
+            </div>
+          </div>
+
+          <!-- Item 2: Christianity -->
+          <div class="timeline-item" data-aos="fade-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card tl-christianity">
+              <span class="timeline-era">~1er Siècle</span>
+              <h3>Le Christianisme et Jésus</h3>
+              <p>Révélation de l'Évangile (Injeel) à Jésus (Issa), le Messie, venu renouveler la spiritualité, confirmer la Torah et annoncer la venue future du dernier messager.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Islam -->
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card tl-islam">
+              <span class="timeline-era">610 apr. J.-C.</span>
+              <h3>L'Islam et Sceau des Prophètes</h3>
+              <p>Révélation finale du Saint Coran au Prophète Muhammad ﷺ à La Mecque. Ce message vient sceller, corriger et parachever la guidance divine pour l'humanité entière.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCORDION / FAQ SECTION -->
+      <section class="accord-section">
+        <div class="section-wrap">
+          <span class="section-label">Questions Fréquentes</span>
+          <h2 class="section-title">Comprendre <strong>l'Essentiel</strong></h2>
+          <div class="gold-bar"></div>
+
+          <div class="accord-container">
+            <div class="accord-item">
+              <div class="accord-header">
+                <h3>Qui est le Prophète Muhammad ﷺ ?</h3>
+                <div class="accord-icon"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" stroke="currentColor"/></svg></div>
+              </div>
+              <div class="accord-body">
+                <div class="accord-body-inner">
+                  Né à La Mecque en 570, il est considéré par les musulmans comme le dernier envoyé de Dieu. Connu pour son intégrité absolue avant même la prophétie (surnommé Al-Amine, l'Asile de confiance), sa vie et ses comportements constituent un modèle parfait d'éthique, de compassion et de justice.
+                </div>
+              </div>
+            </div>
+
+            <div class="accord-item">
+              <div class="accord-header">
+                <h3>Quelle est la signification de la formule « ﷺ » ?</h3>
+                <div class="accord-icon"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" stroke="currentColor"/></svg></div>
+              </div>
+              <div class="accord-body">
+                <div class="accord-body-inner">
+                  Il s'agit d'une formule de bénédiction et de salutation arabe (Sallallahu alayhi wa sallam) qui signifie : « Que la paix et la bénédiction d'Allah soient sur lui ». Les musulmans la prononcent par profond respect chaque fois que son nom est mentionné.
+                </div>
+              </div>
+            </div>
+
+            <div class="accord-item">
+              <div class="accord-header">
+                <h3>Qu'est-ce que la Kaaba à La Mecque ?</h3>
+                <div class="accord-icon"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" stroke="currentColor"/></svg></div>
+              </div>
+              <div class="accord-body">
+                <div class="accord-body-inner">
+                  La Kaaba est la structure cubique située au centre de la Mosquée sacrée à La Mecque. Construite à l'origine par le prophète Abraham (Ibrahim) et son fils Ismaël, elle n'est pas un objet d'adoration, mais sert de point d'orientation mondial unique (Qibla) vers lequel s'unissent les musulmans pour prier.
+                  <div class="video-container">
+                    <div class="video-placeholder">
+                      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                      <span>Vidéo explicative : L'Histoire de la Kaaba</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2 : QURAN PANEL -->
+    <main id="coran" class="tab-panel">
+      <div class="tab-hero">
+        <div class="tab-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1200&q=80');"></div>
+        <div class="tab-hero-overlay"></div>
+        <div class="tab-hero-content">
+          <h2>Le Saint Coran</h2>
+          <p>La Parole Littérale et Préservée de Dieu</p>
+        </div>
+      </div>
+
+      <section class="quran-section">
+        <div class="section-wrap">
+          <span class="section-label">Paroles Divines</span>
+          <h2 class="section-title">Versets Méditatifs Choisis</h2>
+          <div class="gold-bar"></div>
+          <p class="body-text mb-8">
+            Le Coran est composé de 114 chapitres (Sourates). Il s'agit d'un guide spirituel, d'une guérison pour les cœurs et d'un miracle linguistique intemporel. Voici quelques versets fondamentaux à méditer :
+          </p>
+
+          <div class="quran-grid">
+            <!-- Verset 1 -->
+            <div class="verse-card">
+              <div class="verse-surah">
+                <span>Sourate Al-Fatiha (1:1-3)</span>
+                <button class="verse-audio-btn" data-src="https://server8.mp3quran.net/afs/001.mp3">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="verse-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+              <div class="verse-translation">« Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah, Seigneur de l'univers. »</div>
+            </div>
+
+            <!-- Verset 2 -->
+            <div class="verse-card">
+              <div class="verse-surah">
+                <span>Sourate Al-Baqarah (2:255)</span>
+                <button class="verse-audio-btn" data-src="https://server8.mp3quran.net/afs/002.mp3">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="verse-arabic">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ</div>
+              <div class="verse-translation">« Allah ! Point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même "Al-Qayyoum". »</div>
+            </div>
+
+            <!-- Verset 3 -->
+            <div class="verse-card">
+              <div class="verse-surah">
+                <span>Sourate Al-Ikhlas (112:1-2)</span>
+                <button class="verse-audio-btn" data-src="https://server8.mp3quran.net/afs/112.mp3">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="verse-arabic">قُلْ هُوَ اللَّهُ أَحَدٌ ✦ اللَّهُ الصَّمَدُ</div>
+              <div class="verse-translation">« Dis : "Il est Allah, Unique. Allah, Le Seul à être imploré pour ce que nous désirons." »</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3 : HADITHS PANEL -->
+    <main id="hadiths" class="tab-panel">
+      <div class="tab-hero">
+        <div class="tab-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1200&q=80');"></div>
+        <div class="tab-hero-overlay"></div>
+        <div class="tab-hero-content">
+          <h2>Les Hadiths</h2>
+          <p>Traditions et Enseignements Prophétiques</p>
+        </div>
+      </div>
+
+      <section class="hadith-section">
+        <div class="section-wrap">
+          <span class="section-label">Paroles du Messager</span>
+          <h2 class="section-title">Sagesse Éthique et Comportementale</h2>
+          <div class="gold-bar"></div>
+          <p class="body-text mb-8">
+            Les Hadiths désignent les paroles, actes ou approbations du Prophète Muhammad ﷺ, collectés par des savants rigoureux. Ils détaillent la mise en pratique du Coran.
+          </p>
+
+          <div class="hadith-slider">
+            <div class="hadith-track" id="hadith-track">
+              <!-- Hadith 1 -->
+              <div class="hadith-card">
+                <div class="hadith-card-img" style="background-image: url('https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=600&q=80');"></div>
+                <div class="hadith-body">
+                  <div class="hadith-category">
+                    <span>Intention & Sincérité</span>
+                    <button class="hadith-audio-btn"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.25-2.5-4.07v8.14c1.48-.82 2.5-2.3 2.5-4.07z"/></svg></button>
+                  </div>
+                  <div class="hadith-text">
+                    « Les actions ne valent que par leurs intentions, et chacun ne récoltera que le fruit de son intention... »
+                  </div>
+                  <div class="hadith-source">Rapporté par <strong>Al-Boukhari & Muslim</strong></div>
+                </div>
+              </div>
+
+              <!-- Hadith 2 -->
+              <div class="hadith-card">
+                <div class="hadith-card-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80');"></div>
+                <div class="hadith-body">
+                  <div class="hadith-category">
+                    <span>Bienveillance</span>
+                    <button class="hadith-audio-btn"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.25-2.5-4.07v8.14c1.48-.82 2.5-2.3 2.5-4.07z"/></svg></button>
+                  </div>
+                  <div class="hadith-text">
+                    « Aucun d'entre vous ne devient véritablement croyant tant qu'il n'aime pas pour son frère ce qu'il aime pour lui-même. »
+                  </div>
+                  <div class="hadith-source">Rapporté par <strong>Al-Boukhari</strong></div>
+                </div>
+              </div>
+
+              <!-- Hadith 3 -->
+              <div class="hadith-card">
+                <div class="hadith-card-img" style="background-image: url('https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=600&q=80');"></div>
+                <div class="hadith-body">
+                  <div class="hadith-category">
+                    <span>Bon comportement</span>
+                    <button class="hadith-audio-btn"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.25-2.5-4.07v8.14c1.48-.82 2.5-2.3 2.5-4.07z"/></svg></button>
+                  </div>
+                  <div class="hadith-text">
+                    « Les plus proches de moi le Jour de la Résurrection seront ceux d’entre vous qui possèdent le meilleur comportement. »
+                  </div>
+                  <div class="hadith-source">Rapporté par <strong>At-Tirmidhi</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="slider-controls">
+              <button class="slider-btn" id="prev-hadith">←</button>
+              <div class="slider-dots" id="slider-dots"></div>
+              <button class="slider-btn" id="next-hadith">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4 : PILLARS & SADAKA PANEL -->
+    <main id="piliers" class="tab-panel">
+      <div class="tab-hero">
+        <div class="tab-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1566121315155-609981a42647?w=1200&q=80');"></div>
+        <div class="tab-hero-overlay"></div>
+        <div class="tab-hero-content">
+          <h2>Pratique et Solidarité</h2>
+          <p>Les Piliers de l'Édifice Sacré et l'Aumône</p>
+        </div>
+      </div>
+
+      <!-- Les 5 Piliers -->
+      <section class="pillars-section">
+        <div class="section-wrap">
+          <span class="section-label">Obligations Fondamentales</span>
+          <h2 class="section-title">Les 5 Piliers de <strong>l'Islam</strong></h2>
+          <div class="gold-bar"></div>
+          
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-icon">☝️</span>
+              <h3>1. Shahada</h3>
+              <p>L'attestation de foi en un Dieu unique et en la prophétie de Muhammad ﷺ.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🧎</span>
+              <h3>2. Salat</h3>
+              <p>Les cinq prières obligatoires par jour, maintenant la connexion avec Dieu.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">💰</span>
+              <h3>3. Zakat</h3>
+              <p>L'aumône légale annuelle purifiant les biens au profit des nécessiteux.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🌙</span>
+              <h3>4. Sawm</h3>
+              <p>Le jeûne du mois béni de Ramadan pour accroître la piété et la maîtrise de soi.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🕋</span>
+              <h3>5. Hajj</h3>
+              <p>Le pèlerinage aux lieux saints de La Mecque une fois dans la vie, si capable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Sadaka -->
+      <section class="sadaka-section text-white">
+        <div class="sadaka-inner">
+          <span class="section-label" style="color: var(--gold-light);">Générosité Volontaire</span>
+          <h2 class="sadaka-title">La Puissance de la <strong>Sadaka</strong></h2>
+          <div class="gold-bar"></div>
+          <p class="sadaka-subtitle">
+            Contrairement à la Zakat qui est une taxe fixe obligatoire, la <strong>Sadaka</strong> est une aumône entièrement volontaire. En Islam, elle ne se limite pas à l'argent : un sourire, une bonne parole ou enlever un obstacle du chemin sont considérés comme des actes de charité.
+          </p>
+
+          <div class="sadaka-grid">
+            <div class="sadaka-card">
+              <span class="sadaka-card-icon">💧</span>
+              <h3>Sadaka Jariya</h3>
+              <p>L'aumône continue dont les récompenses perdurent même après la mort (ex: planter un arbre, creuser un puits ou transmettre une science utile).</p>
+            </div>
+            <div class="sadaka-card">
+              <span class="sadaka-card-icon">😊</span>
+              <h3>Actes non matériels</h3>
+              <p>Le Prophète ﷺ a enseigné que « sourire à ton frère est une aumône ». La charité est à la portée de chaque âme humaine.</p>
+            </div>
+          </div>
+
+          <a href="#" class="sadaka-cta-btn">
+            <span>En savoir plus sur l'Entraide</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+
+          <div class="sadaka-verse">
+            <p>« Ceux qui dépensent leurs biens dans le sentier d'Allah ressemblent à un grain d'où poussent sept épis, contenant chacun cent grains. Car Allah multiplie la récompense à qui Il veut. »</p>
+            <span>— Le Saint Coran | Sourate Al-Baqarah (2:261)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <p class="footer-text">
+        &copy; 2026 La Voie Droite — Tous droits réservés.<br />
+        <span class="text-xs opacity-50">« Ô Seigneur, guide-nous vers le chemin droit. »</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- ============================================================
+       APPLICATION LOGIC & ANIMATIONS SCRIPT
+  ============================================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // Initialize AOS
+      AOS.init({ duration: 800, once: true });
+
+      // 1. Landing Screen Entry Animation
+      const landing = document.getElementById('landing');
+      const mainPlatform = document.getElementById('main-platform');
+      const enterBtn = document.getElementById('enter-platform-btn');
+
+      enterBtn.addEventListener('click', () => {
+        landing.classList.add('exit');
+        setTimeout(() => {
+          landing.classList.add('hidden');
+          mainPlatform.classList.add('visible');
+          // Re-trigger AOS detection upon platform entry
+          AOS.refresh();
+        }, 900);
+      });
+
+      // 2. Responsive Hamburger Menu Logic
+      const menuToggle = document.getElementById('menu-toggle');
+      const mainNav = document.getElementById('main-nav');
+
+      menuToggle.addEventListener('click', () => {
+        mainNav.classList.toggle('open');
+      });
+
+      // 3. Tab Switching Architecture
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const targetTab = button.getAttribute('data-tab');
+
+          // Update active states on navigation buttons
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+
+          // Close responsive menu safely if open
+          mainNav.classList.remove('open');
+
+          // Transition and toggle views smoothly
+          tabPanels.forEach(panel => {
+            if (panel.id === targetTab) {
+              panel.classList.add('active');
+              // Soft fade effect matching CSS transition token
+              setTimeout(() => panel.style.opacity = '1', 10);
+            } else {
+              panel.classList.remove('active');
+              panel.style.opacity = '0';
+            }
+          });
+
+          // Reset triggers for active visual components
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          AOS.refresh();
+        });
+      });
+
+      // 4. Accordion Toggle Logic (FAQ Component)
+      const accordHeaders = document.querySelectorAll('.accord-header');
+
+      accordHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const body = item.querySelector('.accord-body');
+          
+          if (item.classList.contains('open')) {
+            body.style.maxHeight = null;
+            item.classList.remove('open');
+          } else {
+            // Close other currently open accordion elements to focus attention
+            document.querySelectorAll('.accord-item.open').forEach(openItem => {
+              openItem.querySelector('.accord-body').style.maxHeight = null;
+              openItem.classList.remove('open');
+            });
+
+            // Dynamically evaluate element height for fluent scrolling transitions
+            body.style.maxHeight = body.scrollHeight + "px";
+            item.classList.add('open');
+          }
+        });
+      });
+
+      // 5. Hadith Slide Showcase (Slider Implementation)
+      const track = document.getElementById('hadith-track');
+      const nextBtn = document.getElementById('next-hadith');
+      const prevBtn = document.getElementById('prev-hadith');
+      const dotsContainer = document.getElementById('slider-dots');
+      
+      const cards = Array.from(track.children);
+      let currentIndex = 0;
+
+      // Construct responsive tracking navigational nodes (dots)
+      cards.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('slider-dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => updateSliderPosition(index));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function updateSliderPosition(index) {
+        currentIndex = index;
+        // Move sliding layout safely based on the index position
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        
+        // Refresh responsive dots layout array configurations
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+      }
+
+      nextBtn.addEventListener('click', () => {
+        let nextIndex = currentIndex + 1;
+        if (nextIndex >= cards.length) nextIndex = 0; // Infinite wrap
+        updateSliderPosition(nextIndex);
+      });
+
+      prevBtn.addEventListener('click', () => {
+        let prevIndex = currentIndex - 1;
+        if (prevIndex < 0) prevIndex = cards.length - 1; // Infinite wrap
+        updateSliderPosition(prevIndex);
+      });
+
+      // 6. Globally Decoupled Audio Audio Stream Players
+      let activeAudio = null;
+      let activePlayButton = null;
+
+      const audioTriggerButtons = document.querySelectorAll('.audio-play-btn, .verse-audio-btn, .hadith-audio-btn');
+
+      audioTriggerButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sourceURL = btn.getAttribute('data-src');
+
+          // Placeholder fallback fallback validation safely context if no explicit mock URL present
+          if (!sourceURL) {
+            alert("Flux audio en cours de chargement ou indisponible pour cette maquette.");
+            return;
+          }
+
+          // Handle clean termination of running playback streams
+          if (activeAudio && activePlayButton === btn) {
+            if (!activeAudio.paused) {
+              activeAudio.pause();
+              setPlayStateIcon(btn, false);
+            } else {
+              activeAudio.play();
+              setPlayStateIcon(btn, true);
+            }
+            return;
+          }
+
+          if (activeAudio) {
+            activeAudio.pause();
+            if (activePlayButton) setPlayStateIcon(activePlayButton, false);
+          }
+
+          // Instantiate a programmatic isolated HTML5 media player anchor
+          const nativeAudioPlayer = new Audio(sourceURL);
+          activeAudio = nativeAudioPlayer;
+          activePlayButton = btn;
+
+          // Track linear programmatic layout modifications for components requiring a progress tracker pipeline
+          const associatedPlayerContainer = btn.closest('.audio-player');
+          const dynamicProgressFill = associatedPlayerContainer ? associatedPlayerContainer.querySelector('.progress-fill') : null;
+          const timeLabel = associatedPlayerContainer ? associatedPlayerContainer.querySelector('.audio-time span:first-child') : null;
+
+          nativeAudioPlayer.addEventListener('timeupdate', () => {
+            if (dynamicProgressFill && nativeAudioPlayer.duration) {
+              const computationPercentage = (nativeAudioPlayer.currentTime / nativeAudioPlayer.duration) * 100;
+              dynamicProgressFill.style.width = `${computationPercentage}%`;
+            }
+            if (timeLabel) {
+              const elapsedMinutes = Math.floor(nativeAudioPlayer.currentTime / 60);
+              const elapsedSeconds = Math.floor(nativeAudioPlayer.currentTime % 60).toString().padStart(2, '0');
+              timeLabel.textContent = `${elapsedMinutes}:${elapsedSeconds}`;
+            }
+          });
+
+          nativeAudioPlayer.addEventListener('ended', () => {
+            setPlayStateIcon(btn, false);
+            if (dynamicProgressFill) dynamicProgressFill.style.width = '0%';
+            if (timeLabel) timeLabel.textContent = '0:00';
+            activeAudio = null;
+            activePlayButton = null;
+          });
+
+          nativeAudioPlayer.play()
+            .then(() => setPlayStateIcon(btn, true))
+            .catch(() => alert("Impossible de charger le flux audio spécifié."));
+        });
+      });
+
+      function setPlayStateIcon(element, isPlayingNow) {
+        if (isPlayingNow) {
+          element.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+        } else {
+          element.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        }
+      }
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PosRestaurant.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Driver MariaDB/MySQL pour ADO.NET -->
+    <PackageReference Include="MySqlConnector" Version="2.3.7" />
+    <!-- Swagger pour tester l'API -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.1" />
+  </ItemGroup>
+
+</Project>

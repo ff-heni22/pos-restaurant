@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Restaurant — Caisse</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────── -->
+<header>
+    <div class="logo">🍗 POS <span>Restaurant</span></div>
+    <div class="header-info">
+        <div id="horloge">--:--:--</div>
+        <div id="date-affichage"></div>
+    </div>
+</header>
+
+<!-- ── Layout ─────────────────────────────────────────────── -->
+<div class="app-layout">
+
+    <!-- Panneau gauche : Menu + Historique -->
+    <main class="panneau-gauche">
+        <nav class="onglets" role="tablist">
+            <button class="onglet-btn actif" data-onglet="menu"       role="tab">🍽️ Menu</button>
+            <button class="onglet-btn"       data-onglet="historique" role="tab">📋 Historique</button>
+        </nav>
+
+        <!-- Panel Menu -->
+        <div id="panel-menu" class="onglet-panel actif" role="tabpanel">
+            <div id="grille-produits">
+                <!-- Rempli dynamiquement par ui.js -->
+            </div>
+        </div>
+
+        <!-- Panel Historique -->
+        <div id="panel-historique" class="onglet-panel" role="tabpanel">
+            <div id="liste-historique">
+                <p class="historique-vide">Chargement…</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Panneau droit : Panier -->
+    <aside class="panneau-droit" aria-label="Panier de commande">
+        <div class="panier-header">
+            <span class="panier-titre">🛒 Panier</span>
+            <button id="btn-vider" class="btn-vider-small">Vider</button>
+        </div>
+
+        <ul id="liste-panier" aria-live="polite">
+            <li class="panier-vide">Panier vide</li>
+        </ul>
+
+        <div class="panier-totaux" aria-label="Totaux">
+            <div class="total-ligne">
+                <span>Sous-total</span>
+                <span id="val-sous-total">0,00 $</span>
+            </div>
+            <div class="total-ligne">
+                <span>TPS (5 %)</span>
+                <span id="val-tps">0,00 $</span>
+            </div>
+            <div class="total-ligne">
+                <span>TVQ (9,975 %)</span>
+                <span id="val-tvq">0,00 $</span>
+            </div>
+            <div class="total-ligne grand">
+                <span>TOTAL</span>
+                <span id="val-total">0,00 $</span>
+            </div>
+        </div>
+
+        <button id="btn-commander" class="btn-commander" disabled>
+            CONFIRMER LA COMMANDE
+        </button>
+    </aside>
+</div>
+
+<!-- ── Modal Reçu ──────────────────────────────────────────── -->
+<div id="modal-recu" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Reçu de commande">
+    <div class="modal-boite">
+        <div id="recu-contenu"><!-- Rempli par ui.js --></div>
+        <button id="btn-fermer-modal" class="btn-fermer-modal">FERMER</button>
+    </div>
+</div>
+
+<!-- ── Toast ───────────────────────────────────────────────── -->
+<div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+<!-- ── Spinner ─────────────────────────────────────────────── -->
+<div id="spinner" aria-hidden="true">
+    <div class="spinner-roue"></div>
+</div>
+
+<!-- ── Scripts ─────────────────────────────────────────────── -->
+<script type="module" src="js/main.js"></script>
+<script>
+    // Horloge temps réel
+    function majHorloge() {
+        const now = new Date();
+        document.getElementById('horloge').textContent =
+            now.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('date-affichage').textContent =
+            now.toLocaleDateString('fr-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    majHorloge();
+    setInterval(majHorloge, 1000);
+</script>
+</body>
+</html>
