@@ -1,0 +1,14 @@
+# Fichiers générés par .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Configuration locale sensible
+.env
+.env.*
+!.env.example
+!.env_exemple
+/backend/appsettings.Development.json
+/backend/appsettings.Local.json

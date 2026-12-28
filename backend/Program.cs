@@ -12,8 +12,13 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // Injection de dépendances — Repository pattern
-string connectionString = builder.Configuration.GetConnectionString("MariaDB")
-    ?? throw new InvalidOperationException("Chaîne de connexion 'MariaDB' introuvable.");
+string? connectionString = builder.Configuration.GetConnectionString("MariaDB");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Configurez la chaîne MariaDB via les secrets utilisateur .NET en développement " +
+        "ou la variable d’environnement ConnectionStrings__MariaDB. Consultez le README.");
+}
 
 builder.Services.AddScoped<IProduitsRepository>(_ => new ProduitsRepository(connectionString));
 builder.Services.AddScoped<ICommandesRepository>(_ => new CommandesRepository(connectionString));

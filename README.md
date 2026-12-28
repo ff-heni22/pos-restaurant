@@ -13,7 +13,7 @@ pos-restaurant/
 │   └── pos_database.sql          ← Script de création + seed
 ├── backend/
 │   ├── PosRestaurant.Api.csproj
-│   ├── appsettings.json           ← Chaîne de connexion MariaDB
+│   ├── appsettings.json           ← Configuration sans identifiants
 │   ├── Program.cs
 │   ├── Controllers/
 │   │   ├── ProduitsController.cs
@@ -49,19 +49,26 @@ pos-restaurant/
 mysql -u root -p < database/pos_database.sql
 ```
 
-### 2. Back-end C#
+### 2. Back-end C# (.NET 10)
 
-```bash
-# Dans le dossier backend/
-# 1. Modifier appsettings.json — remplacer TON_MOT_DE_PASSE
-# 2. Restaurer les packages NuGet
+Dans le dossier `backend/`, configurez votre chaîne de connexion avec les secrets utilisateur .NET, qui restent en dehors du dépôt Git. Remplacez les exemples de nom d'utilisateur et de mot de passe par les identifiants d'un compte MariaDB local dédié à l'application, ayant uniquement les droits nécessaires sur `pos_restaurant`.
+
+Sous Windows (PowerShell) :
+
+```powershell
+cd backend
 dotnet restore
-
-# 3. Démarrer le serveur API
-dotnet run
-# → API disponible sur http://localhost:5000
-# → Swagger UI : http://localhost:5000/swagger
+dotnet user-secrets set "ConnectionStrings:MariaDB" "Server=localhost;Port=3306;Database=pos_restaurant;User ID=VOTRE_UTILISATEUR;Password=VOTRE_MOT_DE_PASSE;"
+$env:ASPNETCORE_ENVIRONMENT = "Development"
+dotnet run --urls http://localhost:5000
 ```
+
+Sous Linux ou macOS (Bash), les mêmes commandes `dotnet` fonctionnent ; remplacez l'affectation de l'environnement par `export ASPNETCORE_ENVIRONMENT=Development`.
+
+- API : http://localhost:5000
+- Swagger (en développement) : http://localhost:5000/swagger
+
+Pour un autre environnement, fournissez la chaîne via la variable `ConnectionStrings__MariaDB` avec le mécanisme de gestion des secrets de votre hébergeur. Le projet ne contient volontairement aucun identifiant de connexion dans `appsettings.json`. Ne publiez jamais une valeur réelle de connexion dans Git.
 
 ### 3. Front-end
 
