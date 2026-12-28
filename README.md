@@ -85,6 +85,19 @@ npx serve . -p 3000
 
 ---
 
+## Tests du panier (Node.js 22 ou supérieur)
+
+Depuis la racine du dépôt :
+
+```bash
+cd frontend
+npm test
+```
+
+Ces tests ne nécessitent aucune dépendance npm, aucune base de données ni aucun serveur. Ils vérifient notamment les quantités, les retraits, les montants en cents et les arrondis de taxes qui doivent correspondre au calcul de l'API C#.
+
+---
+
 ## Endpoints de l'API
 
 | Méthode | URL                   | Description                          |

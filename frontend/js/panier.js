@@ -6,9 +6,6 @@
 /** @type {Array<{idProduit:number, nom:string, prix:number, quantite:number}>} */
 let _items = [];
 
-const TPS = 0.05;
-const TVQ = 0.09975;
-
 /**
  * Ajoute un produit au panier ou incrémente sa quantité.
  */
@@ -57,11 +54,22 @@ export function obtenirItems() {
  * Le back-end recalcule tout — ces valeurs sont seulement pour l'UI.
  */
 export function calculerTotaux() {
-    const sousTotal = _items.reduce((acc, i) => acc + i.prix * i.quantite, 0);
-    const tps       = Math.round(sousTotal * TPS * 100) / 100;
-    const tvq       = Math.round(sousTotal * TVQ * 100) / 100;
-    const total     = sousTotal + tps + tvq;
-    return { sousTotal, tps, tvq, total };
+    // Les prix de l'API ont deux décimales. Calculer en cents entiers évite
+    // les erreurs d'arrondi des nombres flottants (ex. 0,70 $ → TPS 0,04 $).
+    const sousTotalCents = _items.reduce(
+        (acc, i) => acc + Math.round(i.prix * 100) * i.quantite, 0
+    );
+    // 5 % = 1/20 et 9,975 % = 399/4000. Les montants sont positifs :
+    // ajouter la moitié du dénominateur reproduit l'arrondi AwayFromZero du C#.
+    const tpsCents = Math.floor((sousTotalCents + 10) / 20);
+    const tvqCents = Math.floor((sousTotalCents * 399 + 2000) / 4000);
+
+    return {
+        sousTotal: sousTotalCents / 100,
+        tps: tpsCents / 100,
+        tvq: tvqCents / 100,
+        total: (sousTotalCents + tpsCents + tvqCents) / 100
+    };
 }
 
 /**
