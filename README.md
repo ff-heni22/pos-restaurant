@@ -173,3 +173,7 @@ Type utilisé : `decimal` (C#) et `DECIMAL(10,2)` (MariaDB) — jamais `float` p
 - [ ] Rapport journalier des ventes
 - [ ] Impression du reçu (window.print() ou PDF)
 - [ ] Support paiement partiel / monnaie rendue
+
+## Photos du menu
+
+Les 11 photos illustratives sont hébergées localement dans `frontend/images/`. Les images sont associées au nom du produit sans modification de la base de données. Les auteurs, liens vers les originaux et licences sont détaillés dans [les crédits photographiques](frontend/images/credits.html). Les fichiers sont des miniatures Wikimedia Commons ; les licences des photos restent distinctes de celle du code.

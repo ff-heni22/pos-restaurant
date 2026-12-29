@@ -5,6 +5,7 @@
 // ============================================================
 
 import * as Panier from './panier.js';
+import { obtenirPhoto } from './photos.js';
 
 const fmt = new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD' });
 
@@ -52,6 +53,22 @@ export function afficherProduits(produits, onAjouter) {
                 <span class="produit-desc">${p.description ?? ''}</span>
                 <span class="produit-prix">${fmt.format(p.prix)}</span>
                 <span class="ajouter-badge">+ Ajouter</span>`;
+            const photo = obtenirPhoto(p.nom);
+            if (photo) {
+                const image = document.createElement('img');
+                image.className = 'produit-photo';
+                if (p.categorie === 'Boisson') image.classList.add('produit-photo-boisson');
+                image.alt = ''; // Le nom du produit est déjà fourni par la carte.
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.addEventListener('error', () => {
+                    image.remove();
+                    carte.classList.remove('avec-photo');
+                }, { once: true });
+                image.src = photo;
+                carte.classList.add('avec-photo');
+                carte.prepend(image);
+            }
             carte.addEventListener('click', () => {
                 onAjouter({ idProduit: p.idProduit, nom: p.nom, prix: p.prix });
                 carte.classList.add('pulse');

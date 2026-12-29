@@ -109,6 +109,26 @@ body > header {
     overflow-wrap: anywhere;
 }
 
+.carte-produit.avec-photo {
+    grid-template-rows: auto auto 1fr auto;
+    gap: 9px 8px;
+    padding: 12px 12px 15px;
+}
+.produit-photo {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    background: #f0eee8;
+    border-radius: 8px;
+    margin-bottom: 3px;
+}
+.produit-photo-boisson { object-fit: contain; }
+.credits-photos { margin: 18px 0 0; color: var(--secondaire); font-size: .79rem; }
+.credits-photos a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
 .carte-produit:hover { border-color: #c46b37; background: #fffaf5; box-shadow: var(--ombre); }
 .carte-produit:active, .carte-produit.pulse { transform: scale(.98); border-color: var(--vert); background: #eef9f1; }
 .produit-nom { grid-column: 1 / -1; font-size: 1.04rem; font-weight: 750; line-height: 1.25; }

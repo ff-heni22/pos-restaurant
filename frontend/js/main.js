@@ -5,7 +5,7 @@
 
 import * as API    from './api.js';
 import * as Panier from './panier.js';
-import * as UI     from './ui.js';
+import * as UI     from './ui.js?v=menu-photos-1';
 
 // ── Callbacks partagés ────────────────────────────────────────────────────────
 
