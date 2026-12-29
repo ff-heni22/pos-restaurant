@@ -46,7 +46,13 @@ pos-restaurant/
 ### 1. Base de données (MariaDB)
 
 ```bash
-mysql -u root -p < database/pos_database.sql
+mysql --default-character-set=utf8mb4 -u root -p < database/pos_database.sql
+```
+
+Si le menu existe déjà avec des accents remplacés par `??`, ne relancez pas le script de création. Depuis la racine du dépôt, la correction ciblée suivante répare uniquement les valeurs d'origine mal encodées :
+
+```cmd
+mysql --default-character-set=utf8mb4 -u root -p < database/reparer_encodage.sql
 ```
 
 ### 2. Back-end C# (.NET 10)
