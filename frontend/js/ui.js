@@ -34,12 +34,11 @@ export function afficherProduits(produits, onAjouter) {
     grilleProduits.innerHTML = '';
 
     const categories = [...new Set(produits.map(p => p.categorie))];
-    const icones = { 'Repas': '🍗', 'Accompagnement': '🍟', 'Boisson': '🥤', 'Dessert': '🍰' };
 
     categories.forEach(cat => {
         const section = document.createElement('section');
         section.className = 'categorie-section';
-        section.innerHTML = `<h2 class="categorie-titre">${icones[cat] ?? '🍽️'} ${cat}</h2>`;
+        section.innerHTML = `<h2 class="categorie-titre">${cat}</h2>`;
 
         const grille = document.createElement('div');
         grille.className = 'produits-grille';
@@ -91,7 +90,7 @@ export function rafraichirPanier(onRetirer, onSupprimer) {
                     <button class="btn-qte" data-action="retirer" aria-label="Retirer un ${item.nom}">−</button>
                     <span class="item-qte">${item.quantite}</span>
                     <button class="btn-qte" data-action="ajouter" aria-label="Ajouter un ${item.nom}">+</button>
-                    <button class="btn-suppr" data-action="supprimer" aria-label="Supprimer ${item.nom}">🗑</button>
+                    <button class="btn-suppr" data-action="supprimer" aria-label="Supprimer ${item.nom}">×</button>
                 </div>`;
 
             li.querySelector('[data-action="retirer"]').addEventListener('click', () => onRetirer(item.idProduit));
@@ -126,7 +125,7 @@ export function afficherRecu(commande) {
 
     recuContenu.innerHTML = `
         <div class="recu-header">
-            <p class="recu-logo">🍗 POS Restaurant</p>
+            <p class="recu-logo">POS Restaurant</p>
             <p class="recu-num">Commande #${commande.idCommande}</p>
             <p class="recu-date">${date}</p>
         </div>
@@ -143,7 +142,7 @@ export function afficherRecu(commande) {
             <div class="recu-ligne"><span>TVQ (9,975%)</span><span>${f(commande.tvq)}</span></div>
             <div class="recu-ligne recu-total"><span>TOTAL</span><span>${f(commande.totalFinal)}</span></div>
         </div>
-        <p class="recu-merci">Merci et bonne dégustation ! 🎉</p>`;
+        <p class="recu-merci">Merci et bonne dégustation !</p>`;
 
     modalRecu.classList.add('visible');
 }

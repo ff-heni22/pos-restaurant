@@ -1,4 +1,4 @@
-# 🍗 POS Restaurant — Système de caisse (PFK-inspiré)
+# POS Restaurant — Système de caisse (PFK-inspiré)
 
 Projet d'été — Techniques de l'informatique, Québec  
 Stack : **MariaDB + C# ASP.NET Core + HTML/CSS/Vanilla JS**
